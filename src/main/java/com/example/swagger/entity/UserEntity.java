@@ -16,11 +16,11 @@ public class UserEntity {
     @Column(name = "age")
     private int age;
 
-    UserEntity() {
+   public  UserEntity() {
 
     }
 
-    UserEntity(String name, int age) {
+   public  UserEntity(String name, int age) {
         name = this.name;
         age = this.age;
     }
