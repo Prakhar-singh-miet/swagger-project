@@ -1,6 +1,7 @@
 package com.example.swagger.service;
 
 import com.example.swagger.entity.UserEntity;
+import com.example.swagger.exception.ResourceNotFoundException;
 import com.example.swagger.myclass.UserRequest;
 import com.example.swagger.myclass.UserResponse;
 import com.example.swagger.repository.UserRepository;
@@ -34,14 +35,14 @@ public class UserService {
       public UserResponse getUserById(Long id)
       {
           UserEntity entity=userRepository.findById(id)
-                  .orElseThrow(()->new RuntimeException("User not found with id"+id));
+                  .orElseThrow(()->new ResourceNotFoundException("User not found with id"+id));
              return userParser.parseEntityToResponse(entity);
 
       }
   public UserResponse updateUser(Long id,UserRequest request)
   {
  UserEntity existing=userRepository.findById(id)
-         .orElseThrow(()->new RuntimeException("User not Found"));
+         .orElseThrow(()->new ResourceNotFoundException("User not Found with id"+id));
      UserEntity updated=userParser.parseRequestToEntity(request);
          updated.setId(existing.getId());
 
@@ -52,7 +53,7 @@ public class UserService {
     public UserResponse deleteUser(Long id)
     {
          UserEntity entity=userRepository.findById(id)
-                 .orElseThrow(()->new RuntimeException("user not found"));
+                 .orElseThrow(()->new ResourceNotFoundException("user not found with id"+id));
           userRepository.deleteById(id);
             UserResponse userResponse=userParser.parseEntityToResponse(entity);
             userResponse.setMsg("User deleted Successfully");
