@@ -42,9 +42,9 @@ public class JwtUtil {
         }
         public boolean validateToken(String token,String username)
         {
-       return username.equals(extractUserName(token))&&!isTokenExpired(token)
+       return username.equals(extractUserName(token))&&!isTokenExpired(token);
         }
-        private Claims getSubject(String token)
+        private Claims getClaims(String token)
         {
            return Jwts.parserBuilder()
                    .setSigningKey(getSigningKey())
